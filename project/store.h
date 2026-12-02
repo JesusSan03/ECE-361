@@ -14,7 +14,7 @@ int store_insert(store_t *store, const record_t *record);
 const record_t *store_find(const store_t *store, time_t timestamp);
 void store_walk(const store_t *store, store_visit_fn callback, void *user);
 size_t store_count(const store_t *store);
-/* Not available until Week 8 changes the backing store into a tree. */
+/* Number of nodes on the longest path. An empty tree has height 0. */
 int store_height(const store_t *store);
 void store_destroy(store_t *store);
 #endif

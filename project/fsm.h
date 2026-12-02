@@ -1,6 +1,6 @@
 #ifndef FSM_H
 #define FSM_H
-/* Our state machine is table-driven. Each event gets one table entry. */
+/* state machine is table-driven. Each event gets one table entry. */
 #include <time.h>
 typedef enum { IDLE, ZONE_ACTIVE, SOAK, RAIN_HOLD, STATE_COUNT } state_t;
 typedef enum { EVENT_NONE, EVENT_START, EVENT_WATER_DONE,

@@ -9,6 +9,7 @@
 #include "store.h"
 #include <inttypes.h>
 #include <limits.h>
+#include <stdint.h>
 #include <stdbool.h>
 #include <stdio.h>
 #include <string.h>
@@ -45,9 +46,16 @@ static int replay(const scenario_t *sc, int report_only) {
             _iom361_set_sensor1(change->temp, change->humidity);
             _iom361_set_switches(change->switches);
         }
-        /* Check that the Unix time calculation did not wrap. */
+        /* Check the clock BEFORE adding. Signed overflow is not allowed in C. */
+        uintmax_t time_max = UINTMAX_MAX;
+        if ((time_t)-1 < (time_t)0)
+            time_max = UINTMAX_MAX >> (sizeof(uintmax_t) * CHAR_BIT -
+                                      sizeof(time_t) * CHAR_BIT + 1u);
+        if ((uintmax_t)sc->start > time_max ||
+            (uintmax_t)tick > time_max - (uintmax_t)sc->start) {
+            fputs("clock overflow\n", stderr); goto done;
+        }
         time_t stamp = sc->start + (time_t)tick;
-        if ((unsigned long)(stamp - sc->start) != tick) { fputs("clock overflow\n", stderr); goto done; }
         reading_t reading;
         if (sensor_read(base, stamp, &reading)) { fputs("sensor error\n", stderr); goto done; }
         uint32_t switches = iom361_readReg(base, SWITCHES_REG, &rc);
@@ -78,7 +86,7 @@ static int replay(const scenario_t *sc, int report_only) {
         if (tick == ULONG_MAX) break;
     }
     if (report_only && report_print(stdout, store, 8.0f)) {
-        fputs("Report is a Week 9 feature and is not implemented yet.\n", stderr);
+        fputs("Could not print the humidity report.\n", stderr);
         goto done;
     }
     result = 0;

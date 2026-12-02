@@ -1,0 +1,4 @@
+tick=2 temp=20.0 rh=76.1 change=+8.1
+tick=3 temp=20.0 rh=67.9 change=-8.2
+tick=5 temp=20.0 rh=50.0 change=-9.9
+tick=30 temp=20.0 rh=70.0 change=+20.0

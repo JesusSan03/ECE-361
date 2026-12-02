@@ -1,0 +1,6 @@
+# No reading changes humidity by more than 8 percentage points.
+start 1791273600
+0 18.0 60.0 0x0
+1 18.0 68.0 0x0
+2 18.0 60.0 0x0
+30 18.0 60.0 0x0

@@ -2,10 +2,11 @@
 #include <ctype.h>
 #include <errno.h>
 #include <limits.h>
+#include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-/* Parse whole lines so comments and incomplete lines cannot confuse us. */
+/* Parse whole lines */
 int scenario_load(const char *path, scenario_t *out) {
     if (!path || !out) return -1;
     memset(out, 0, sizeof(*out));
@@ -31,7 +32,8 @@ int scenario_load(const char *path, scenario_t *out) {
         if (sscanf(s, "%lu %f %f %x %c", &tick, &temp, &rh, &sw, &extra) != 4) goto done;
         if ((out->count && tick <= out->changes[out->count-1].tick) ||
             (!out->count && tick != 0) || rh < 0.f || rh > 100.f ||
-            temp < -50.f || temp > 150.f || sw > 3u) goto done;
+            temp < -50.f || temp > 150.f || sw > 3u ||
+            !isfinite(temp) || !isfinite(rh)) goto done;
         if (out->count == capacity) {
             size_t next = capacity ? capacity * 2u : 16u;
             if (next < capacity || next > SIZE_MAX / sizeof(change_t)) goto done;

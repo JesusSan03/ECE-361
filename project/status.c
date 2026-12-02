@@ -1,5 +1,5 @@
 #include "status.h"
-/* These are the get_field and set_field ideas from HW01. */
+
 uint32_t get_field(uint32_t value, unsigned start, unsigned width) {
     if (width == 0 || width > 32 || start > 31 || width > 32 - start) return 0;
     uint32_t mask = width == 32 ? UINT32_MAX : (UINT32_C(1) << width) - 1u;

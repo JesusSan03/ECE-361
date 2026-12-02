@@ -1,0 +1,8 @@
+# The compiler makes these files again when we run make.
+/project/irrigation
+/project/unit_tests
+*.dSYM/
+*.o
+*.actual
+*.gcda
+*.gcno
